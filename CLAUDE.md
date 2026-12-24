@@ -200,3 +200,18 @@ Review requests typically check for:
 **Template Version:** 1.1
 **Last Updated:** 2026-07-02
 **Maintained By:** Lewis Denham-Parry
+
+## Agent queue labeling policy
+
+Use repository checks and local fixtures. Leave settings changes, secrets and
+workflow permissions to the operator.
+
+Before filing a follow-up, search open issues by title and affected paths.
+The review worker may apply only `codex-vm`, and only when a pull request
+can satisfy all acceptance criteria using repository checks alone. If the
+fix depends on code in the PR under review, leave the issue unlabelled with
+`Blocked by #<parent PR>` for the operator to consider after merge.
+
+Leave uncertain work unlabelled. Operators own `claude-vm` and retries.
+Never apply both selectors or re-add `codex-vm` to an issue carrying
+`codex-vm-failed`.
